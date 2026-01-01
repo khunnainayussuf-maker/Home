@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kadi ya Mualiko wa Harusi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffebf3 50%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .invitation-card {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid #ff69b4;
+        }
+
+        .card-header {
+            background: linear-gradient(45deg, #ff1744, #ff69b4, #ffebee);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floral-decoration {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .flower-1 { top: 10px; left: 20px; }
+        .flower-2 { top: 10px; right: 20px; }
+        .flower-3 { bottom: 10px; left: 30px; }
+        .flower-4 { bottom: 10px; right: 30px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        .wedding-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-body {
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .couple-names {
+            margin: 30px 0;
+        }
+
+        .names-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .bride, .groom {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5em;
+            color: #ff1744;
+            background: linear-gradient(45deg, #ffebee, #fce4ec);
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 2px dashed #ff69b4;
+            position: relative;
+        }
+
+        .heart-divider {
+            font-size: 2em;
+            color: #ff69b4;
+            margin: 20px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .details-section {
+            margin: 30px 0;
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #ffcdd2;
+        }
+
+        .detail-item {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1em;
+            color: #880e4f;
+        }
+
+        .detail-icon {
+            font-size: 1.5em;
+            color: #ff1744;
+        }
+
+        .date-box {
+            background: linear-gradient(45deg, #ff1744, #ff69b4);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .contact-info {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #f8bbd0;
+        }
+
+        .contact-info strong {
+            color: #c2185b;
+        }
+
+        .footer-decoration {
+            margin-top: 30px;
+            font-size: 2em;
+            color: #ff69b4;
+            opacity: 0.7;
+        }
+
+        .footer-decoration span {
+            display: inline-block;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .footer-decoration span:nth-child(2) { animation-delay: 0.5s; }
+        .footer-decoration span:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .wedding-title {
+                font-size: 2.5em;
+            }
+            
+            .bride, .groom {
+                font-size: 2em;
+                padding: 10px 15px;
+            }
+            
+            .names-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Additional floral background */
+        .card-body::before {
+            content: "🌺";
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 30px;
+            opacity: 0.2;
+            transform: rotate(-15deg);
+        }
+
+        .card-body::after {
+            content: "🌸";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 30px;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-card">
+        <div class="card-header">
+            <div class="floral-decoration flower-1">🌺</div>
+            <div class="floral-decoration flower-2">🌸</div>
+            <div class="floral-decoration flower-3">🌺</div>
+            <div class="floral-decoration flower-4">🌸</div>
+            
+            <h1 class="wedding-title">Wedding Invitation</h1>
+            <p class="subtitle">Mualiko wa Harusi</p>
+        </div>
+
+        <div class="card-body">
+            <div class="couple-names">
+                <p style="font-family: 'Playfair Display', serif; font-size: 1.2em; color: #880e4f; margin-bottom: 10px;">
+                    Tunafurahi kukualika kwenye sherehe yetu takatifu 🌹
+                </p>
+                
+                <div class="names-container">
+                    <div class="groom">
+                        أحمد بن خميس
+                    </div>
+                    <div style="font-size: 2em; color: #ff69b4;">💕</div>
+                    <div class="bride">
+                        بنت موس بن يوسف
+                    </div>
+                </div>
+            </div>
+
+            <div class="heart-divider">💕 💖 💕</div>
+
+            <div class="details-section">
+                <div class="detail-item">
+                    <span class="detail-icon">📍</span>
+                    <span><strong>Mahali:</strong> Zebra Hall</span>
+                </div>
+
+                <div class="date-box">
+                    <span class="detail-icon">📅</span>
+                    <span>Tarehe: 16th November 2029</span>
+                </div>
+
+                <div class="contact-info">
+                    <div class="detail-item">
+                        <span class="detail-icon">📞</span>
+                        <span>Mawasiliano: <strong>0776882800</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-decoration">
+                <span>🌺</span>
+                <span>🌸</span>
+                <span>🌺</span>
+            </div>
+
+            <p style="margin-top: 20px; font-style: italic; color: #aa1f5e; font-size: 0.9em;">
+                "Na Mwenyezi Mungu naapishana, atawabariki na kuwaingizia wapendanao katika mafanikio" 💐
+            </p>
+        </div>
+    </div>
+</body>
+</html>
